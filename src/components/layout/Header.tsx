@@ -113,7 +113,7 @@ export default function Header() {
         <div className="mx-auto flex max-w-[88rem] items-center justify-between gap-6 px-gutter">
           <div
             className={`flex items-center transition-[height] duration-500 ${
-              scrolled ? "h-16" : "h-20 sm:h-24"
+              scrolled ? "h-20 sm:h-24" : "h-24 sm:h-28 lg:h-32"
             }`}
           >
             <Logo />

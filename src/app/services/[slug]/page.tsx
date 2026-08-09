@@ -49,7 +49,6 @@ export default async function ServicePage({
       <PageHero
         eyebrow="Services"
         title={service.title}
-        standfirst={service.comingSoon ? undefined : service.items[0]}
         crumbs={[
           { label: "Services", href: "/#services" },
           { label: service.navLabel },
@@ -57,14 +56,17 @@ export default async function ServicePage({
       />
 
       {/* ---- Body ---- */}
-      <section className="bg-paper py-12 sm:py-16 lg:py-20">
-        <div className="mx-auto max-w-[88rem] px-gutter">
-          <div className="grid gap-x-12 gap-y-12 lg:grid-cols-12 lg:items-start">
+      <section className="bg-paper py-12 sm:py-16 lg:py-20 relative overflow-hidden">
+        {/* Subtle background element */}
+        <div className="absolute -top-40 -right-40 h-[40rem] w-[40rem] rounded-full bg-amber-50/50 blur-3xl" aria-hidden />
+
+        <div className="relative mx-auto max-w-[88rem] px-gutter">
+          <div className="grid gap-y-16 lg:grid-cols-12 lg:items-start lg:gap-x-16">
             <div className="lg:col-span-7">
               {service.comingSoon ? (
                 <Reveal>
-                  <div className="flex items-start gap-5 border border-rule bg-paper-2 p-8 sm:p-10 rounded-2xl">
-                    <span className="grid h-12 w-12 shrink-0 place-items-center rounded-full bg-amber-100 text-amber-700">
+                  <div className="flex items-start gap-5 rounded-2xl border border-rule bg-white p-8 shadow-sm sm:p-10">
+                    <span className="grid h-12 w-12 shrink-0 place-items-center rounded-full bg-amber-50 text-amber-600">
                       <Clock className="h-5 w-5" aria-hidden />
                     </span>
                     <div>
@@ -94,17 +96,14 @@ export default async function ServicePage({
                   <RevealGroup as="ul" className="border-t border-rule">
                     {service.items.map((item, i) => (
                       <RevealItem key={item} as="li" y={14}>
-                        <div className="grid grid-cols-[auto_1fr] items-start gap-5 border-b border-rule py-5 sm:gap-7 sm:py-6">
-                          <span className="mt-0.5 grid h-8 w-8 shrink-0 place-items-center rounded-full bg-amber-100 text-amber-700 font-bold">
+                        <div className="grid grid-cols-[auto_1fr] items-start gap-5 border-b border-rule py-6 sm:gap-7 sm:py-8">
+                          <span className="mt-1 grid h-8 w-8 shrink-0 place-items-center rounded-full bg-amber-100/50 text-amber-700 font-bold">
                             <Check className="h-4 w-4" aria-hidden />
                           </span>
                           <div>
-                            <p className="text-[length:var(--text-lead)] leading-relaxed text-ink font-medium">
+                            <p className="text-[1.05rem] leading-relaxed text-navy-900">
                               {item}
                             </p>
-                            <span className="eyebrow mt-1.5 block text-amber-700 tnum font-semibold">
-                              {String(i + 1).padStart(2, "0")}
-                            </span>
                           </div>
                         </div>
                       </RevealItem>
@@ -112,7 +111,7 @@ export default async function ServicePage({
                   </RevealGroup>
 
                   <Reveal delay={0.15}>
-                    <div className="mt-10 flex flex-col gap-3 sm:flex-row">
+                    <div className="mt-10 flex flex-col gap-4 sm:flex-row">
                       <Button href="/query">Raise a Query</Button>
                       <Button href="/contact" variant="outline">
                         Contact Us
@@ -123,27 +122,21 @@ export default async function ServicePage({
               )}
             </div>
 
-            {/* ---- Framed Service Image ---- */}
-            <Reveal delay={0.1} className="lg:col-span-5">
-              <div className="lg:sticky lg:top-36">
-                <figure className="relative overflow-hidden border-2 border-amber-500 bg-white p-2 shadow-xl">
-                  <div className="relative aspect-[4/5] w-full overflow-hidden">
-                    <Image
-                      src={`${service.image}&w=1200`}
-                      alt={service.imageAlt}
-                      fill
-                      sizes="(max-width: 1024px) 100vw, 40vw"
-                      className="object-cover"
-                    />
-                  </div>
-                  <figcaption className="bg-navy-900 px-5 py-3 text-white flex items-center justify-between">
-                    <span className="text-xs font-semibold uppercase tracking-wider text-amber-400">
-                      {service.title}
-                    </span>
-                    <span className="text-[0.7rem] uppercase tracking-wider text-amber-200">
-                      Mylapore, Chennai
-                    </span>
-                  </figcaption>
+            {/* ---- Premium Image Presentation ---- */}
+            <Reveal delay={0.1} className="lg:col-span-5 w-full">
+              <div className="lg:sticky lg:top-36 relative mt-4 lg:mt-0">
+                {/* Decorative backplate */}
+                <div className="absolute -bottom-4 -right-4 z-0 h-full w-full rounded-3xl border-2 border-amber-100/60" aria-hidden />
+                
+                <figure className="relative z-10 aspect-[4/3] sm:aspect-[16/10] lg:aspect-[4/5] w-full overflow-hidden rounded-3xl shadow-2xl shadow-navy-900/5">
+                  <Image
+                    src={`${service.image}&w=1200`}
+                    alt={service.imageAlt}
+                    fill
+                    sizes="(max-width: 1024px) 100vw, 50vw"
+                    className="object-cover transition-transform duration-700 hover:scale-105"
+                  />
+                  <div className="absolute inset-0 rounded-3xl ring-1 ring-inset ring-black/10" />
                 </figure>
               </div>
             </Reveal>
