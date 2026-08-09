@@ -78,7 +78,7 @@ export default function PageHero({
           </div>
 
           {standfirst && (
-            <Reveal delay={0.14} className="lg:col-span-4 lg:self-end">
+            <Reveal delay={0.14} className="lg:col-span-4 lg:self-center">
               <p className="border-l-2 border-amber-500 pl-6 text-[length:var(--text-lead)] leading-relaxed text-ink-2">
                 {standfirst}
               </p>
