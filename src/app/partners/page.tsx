@@ -28,7 +28,7 @@ export default function PartnersPage() {
         crumbs={[{ label: "Our Partners" }]}
       />
 
-      <section className="bg-paper py-12 sm:py-16 lg:py-20">
+      <section className="bg-paper py-8 sm:py-12">
         <div className="mx-auto max-w-[88rem] px-gutter">
           {partnerGroups.map((group, gi) => (
             <div key={group.title} className={gi > 0 ? "mt-12 lg:mt-16" : ""}>
@@ -41,9 +41,9 @@ export default function PartnersPage() {
               <RevealGroup as="ul" className="grid gap-6 md:grid-cols-2">
                 {group.partners.map((p) => (
                   <RevealItem key={p.email} as="li">
-                    <article className="group flex h-full flex-col rounded-2xl border border-rule bg-white p-8 sm:p-10 shadow-sm transition-all duration-300 hover:border-amber-500 hover:shadow-md">
+                    <article className="group flex h-full flex-col rounded-2xl border border-rule bg-white p-6 sm:p-7 shadow-sm transition-all duration-300 hover:border-amber-500 hover:shadow-md">
                       {/* Monogram plate */}
-                      <div className="mb-6 flex items-start justify-between gap-6">
+                      <div className="mb-5 flex items-start justify-between gap-6">
                         <span
                           aria-hidden
                           className="grid h-14 w-14 shrink-0 place-items-center rounded-2xl border-2 border-amber-500/40 bg-amber-50 font-display text-xl font-bold text-navy-900 transition-colors duration-300 group-hover:border-amber-500 group-hover:bg-amber-500 group-hover:text-white"
@@ -75,7 +75,7 @@ export default function PartnersPage() {
 
                       <a
                         href={`mailto:${p.email}`}
-                        className="mt-auto inline-flex items-center gap-2.5 pt-6 text-xs font-semibold text-navy-900 transition-colors hover:text-amber-700"
+                        className="mt-auto inline-flex items-center gap-2.5 pt-5 text-xs font-semibold text-navy-900 transition-colors hover:text-amber-700"
                       >
                         <Mail className="h-4 w-4 shrink-0 text-amber-700" aria-hidden />
                         <span>{p.email}</span>

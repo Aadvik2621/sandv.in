@@ -21,7 +21,7 @@ export default function PageHero({
   crumbs?: Crumb[];
 }) {
   return (
-    <section className="relative overflow-hidden bg-paper-2 border-b border-rule pb-16 pt-16 sm:pb-20 sm:pt-20 lg:pb-24 lg:pt-20">
+    <section className="relative overflow-hidden bg-paper-2 border-b border-rule py-10 sm:py-12 lg:py-16">
       <div
         aria-hidden
         className="pointer-events-none absolute -right-24 top-0 hidden h-full w-[36rem] border-l border-amber-500/20 lg:block"
