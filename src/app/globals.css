@@ -1,0 +1,389 @@
+@import "tailwindcss";
+
+/* ============================================================
+   SEKARAN & VENKATESH — DESIGN TOKENS
+   Brand colours preserved exactly from the original site:
+     navy  #012951  (logo wordmark)
+     amber #ce8300  (nav / footer / headings)
+     link  #236fb6  · pale #b9defd · ink #222 / #333
+   Extended into full tint ramps for surfaces, states, borders.
+   ============================================================ */
+
+@theme {
+  /* ---- Navy: the structural brand colour ---- */
+  --color-navy-50: #f1f5fa;
+  --color-navy-100: #dde8f3;
+  --color-navy-200: #bcd1e7;
+  --color-navy-300: #8fb0d4;
+  --color-navy-400: #5b87bb;
+  --color-navy-500: #3767a1;
+  --color-navy-600: #275186;
+  --color-navy-700: #1c406c;
+  --color-navy-800: #0d3159;
+  --color-navy-900: #012951;
+  --color-navy-950: #011c39;
+  --color-navy-1000: #01142a;
+
+  /* ---- Amber: the signal & brand colour (60% dominance) ---- */
+  --color-amber-50: #fef8ee;
+  --color-amber-100: #fdf0d5;
+  --color-amber-200: #fbe0ab;
+  --color-amber-300: #f7ca76;
+  --color-amber-400: #f3ae3e;
+  --color-amber-500: #ce8300;
+  --color-amber-600: #b87200;
+  --color-amber-700: #965b00;
+  --color-amber-800: #794806;
+  --color-amber-900: #643c0b;
+  --color-amber-950: #3b2003;
+
+  /* ---- Original secondary accents ---- */
+  --color-link: #ce8300;
+  --color-sky-pale: #e0f0fe;
+
+  /* ---- Warm paper neutrals ---- */
+  --color-paper: #fbfaf8;
+  --color-paper-2: #f5f3ef;
+  --color-paper-3: #ebe8e2;
+  --color-ink: #222222;
+  --color-ink-2: #333333;
+  --color-ink-3: #5c5a55;
+  --color-rule: #dfdcd5;
+
+  /* ---- Type: Inter Font System (matching charteredways.com) ---- */
+  --font-display: var(--font-inter), ui-sans-serif, system-ui, sans-serif;
+  --font-sans: var(--font-inter), ui-sans-serif, system-ui, sans-serif;
+
+  /* ---- Fluid type scale (320px → 1440px) ---- */
+  --text-eyebrow: 0.6875rem;
+  --text-display-1: clamp(2.75rem, 1.35rem + 6.4vw, 6.5rem);
+  --text-display-2: clamp(2.25rem, 1.35rem + 4.1vw, 4.5rem);
+  --text-display-3: clamp(1.75rem, 1.2rem + 2.5vw, 3rem);
+  --text-h4: clamp(1.35rem, 1.12rem + 1.05vw, 1.9rem);
+  --text-lead: clamp(1.0625rem, 0.98rem + 0.4vw, 1.3125rem);
+
+  /* ---- Motion ---- */
+  --ease-out-expo: cubic-bezier(0.16, 1, 0.3, 1);
+  --ease-editorial: cubic-bezier(0.22, 1, 0.36, 1);
+
+  /* ---- Layout ---- */
+  --spacing-gutter: clamp(1.25rem, 0.9rem + 1.7vw, 2.5rem);
+}
+
+/* ============================================================
+   BASE
+   ============================================================ */
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html {
+  -webkit-text-size-adjust: 100%;
+  scroll-behavior: smooth;
+  scroll-padding-top: 6rem;
+}
+
+body {
+  margin: 0;
+  background-color: var(--color-paper);
+  color: var(--color-ink);
+  font-family: var(--font-sans);
+  font-size: 1rem;
+  line-height: 1.65;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  font-feature-settings: "kern", "liga", "calt";
+  /* Never allow the page itself to scroll sideways */
+  overflow-x: hidden;
+}
+
+h1,
+h2,
+h3,
+h4,
+h5,
+h6 {
+  font-family: var(--font-display);
+  font-weight: 600;
+  line-height: 1.05;
+  letter-spacing: -0.02em;
+  text-wrap: balance;
+  margin: 0;
+}
+
+p {
+  text-wrap: pretty;
+  margin: 0;
+}
+
+img,
+svg,
+video {
+  max-width: 100%;
+  height: auto;
+  display: block;
+}
+
+/* Visible, on-brand focus ring everywhere */
+:focus-visible {
+  outline: 2px solid var(--color-amber-500);
+  outline-offset: 3px;
+  border-radius: 2px;
+}
+
+::selection {
+  background: var(--color-amber-200);
+  color: var(--color-navy-950);
+}
+
+/* ============================================================
+   UTILITIES
+   ============================================================ */
+
+@utility eyebrow {
+  font-family: var(--font-sans);
+  font-size: var(--text-eyebrow);
+  font-weight: 600;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  line-height: 1;
+}
+
+/* Editorial hairline that precedes a section label */
+@utility rule-amber {
+  position: relative;
+  padding-left: 3.25rem;
+  &::before {
+    content: "";
+    position: absolute;
+    left: 0;
+    top: 0.5em;
+    width: 2.25rem;
+    height: 1px;
+    background: var(--color-amber-500);
+  }
+}
+
+/* Link that draws its underline on hover */
+@utility link-underline {
+  background-image: linear-gradient(currentColor, currentColor);
+  background-size: 0% 1px;
+  background-position: 0 100%;
+  background-repeat: no-repeat;
+  transition: background-size 0.4s var(--ease-out-expo);
+  &:hover {
+    background-size: 100% 1px;
+  }
+}
+
+/* Numerals aligned in editorial tables and stat rows */
+@utility tnum {
+  font-variant-numeric: tabular-nums;
+  font-feature-settings: "tnum";
+}
+
+/* Fine paper grain over navy fields — adds depth without imagery */
+@utility grain {
+  position: relative;
+  isolation: isolate;
+  &::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    z-index: -1;
+    opacity: 0.035;
+    pointer-events: none;
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='120' height='120'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='3'/%3E%3C/filter%3E%3Crect width='120' height='120' filter='url(%23n)'/%3E%3C/svg%3E");
+  }
+}
+
+/* ============================================================
+   PROSE — for extracted body copy
+   ============================================================ */
+
+.prose-sv p {
+  color: var(--color-ink-2);
+  font-size: 1.0625rem;
+  line-height: 1.75;
+}
+
+.prose-sv p + p {
+  margin-top: 1.25rem;
+}
+
+.prose-sv a {
+  color: var(--color-link);
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+
+/* ============================================================
+   REFERENCE TABLES
+   The Knowledge Bank carries large statutory tables lifted from the
+   original site. Their presentational markup was stripped, so all of
+   their appearance comes from here. Wide tables scroll inside their
+   own container — the page never scrolls sideways.
+   ============================================================ */
+
+.reference {
+  color: var(--color-ink-2);
+  font-size: 0.9375rem;
+  line-height: 1.7;
+}
+
+.reference > p,
+.reference > ul,
+.reference > ol {
+  max-width: 70ch;
+  margin-bottom: 1rem;
+}
+
+.reference ul,
+.reference ol {
+  padding-left: 1.25rem;
+}
+
+.reference li {
+  margin-bottom: 0.35rem;
+}
+
+.reference h2,
+.reference h3,
+.reference h4 {
+  font-family: var(--font-display);
+  color: var(--color-navy-900);
+  margin: 2rem 0 0.75rem;
+  line-height: 1.2;
+}
+
+.reference h2 {
+  font-size: 1.5rem;
+}
+.reference h3 {
+  font-size: 1.25rem;
+}
+.reference h4 {
+  font-size: 1.0625rem;
+}
+
+.reference strong,
+.reference b {
+  color: var(--color-navy-900);
+  font-weight: 600;
+}
+
+/* Each table gets its own horizontal scroll region. */
+.reference table {
+  display: block;
+  width: 100%;
+  max-width: 100%;
+  overflow-x: auto;
+  -webkit-overflow-scrolling: touch;
+  border-collapse: collapse;
+  margin: 1.5rem 0 2rem;
+  font-size: 0.875rem;
+  font-variant-numeric: tabular-nums;
+}
+
+.reference table table {
+  margin: 0;
+  font-size: inherit;
+}
+
+.reference th,
+.reference td {
+  border: 1px solid var(--color-rule);
+  padding: 0.625rem 0.875rem;
+  text-align: left;
+  vertical-align: top;
+  min-width: 7rem;
+}
+
+.reference th {
+  background: var(--color-navy-900);
+  color: #fff;
+  font-weight: 600;
+  font-size: 0.75rem;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+}
+
+/* Header styling is driven only by real <th> elements. Several of these
+   pages nest dozens of layout tables, so guessing that a first row is a
+   header misfires badly — headers are promoted during content generation
+   instead, where the table's shape can actually be inspected. */
+
+/* Zebra striping, applied only to a table's own rows so nested tables
+   do not inherit their parent's banding. */
+.reference tbody > tr:nth-child(even) > td {
+  background: var(--color-paper-2);
+}
+
+/* A table used purely for layout carries no borders or banding. */
+.reference td > table,
+.reference th > table {
+  margin: 0;
+}
+
+.reference td > table td,
+.reference td > table th {
+  border-color: var(--color-rule);
+}
+
+/* ============================================================
+   REDUCED MOTION — honoured completely
+   ============================================================ */
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}
+
+/* ============================================================
+   PRINT
+   ============================================================ */
+
+@media print {
+  header nav,
+  footer,
+  .no-print {
+    display: none !important;
+  }
+}
+
+/* ============================================================
+   LENIS SMOOTH SCROLL (matching charteredways.com)
+   ============================================================ */
+
+html.lenis,
+html.lenis body {
+  height: auto;
+}
+
+.lenis.lenis-smooth {
+  scroll-behavior: auto !important;
+}
+
+.lenis.lenis-smooth [data-lenis-prevent] {
+  overscroll-behavior: contain;
+}
+
+.lenis.lenis-stopped {
+  overflow: hidden;
+}
+
+.lenis.lenis-smooth iframe {
+  pointer-events: none;
+}

@@ -1,0 +1,10 @@
+import { chromium } from "playwright-core";
+const b=await chromium.launch({executablePath:"/Applications/Google Chrome.app/Contents/MacOS/Google Chrome"});
+const ctx=await b.newContext({viewport:{width:1200,height:1000}});
+const p=await ctx.newPage();
+await p.goto("http://localhost:4321"+process.argv[2],{waitUntil:"networkidle"});
+await p.waitForTimeout(900);
+if(process.argv[3]) await p.evaluate(y=>window.scrollTo(0,+y), process.argv[3]);
+await p.waitForTimeout(500);
+await p.screenshot({path:"shots/one.png"});
+await b.close();
